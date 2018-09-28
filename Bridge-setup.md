@@ -1,8 +1,10 @@
 ## Requirements
 ### Compilation
 * Go (1.10+ recommended)
+
 ### Runtime
 * A Matrix homeserver that supports application services (e.g. [Synapse](https://github.com/matrix-org/synapse))
+* A WhatsApp client on a phone (the bridge uses the web API to prevent getting banned). Virtual Androids may or may not work.
 
 ## Setup
 1. Fetch sources and compile with `go get maunium.net/go/mautrix-whatsapp`
