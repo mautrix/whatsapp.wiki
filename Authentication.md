@@ -7,5 +7,7 @@
    3. Point your phone at the image sent by the bot to capture the code.
 3. Finally, the bot should inform you of a successful login and the bridge should start creating portal rooms for all your WhatsApp groups and private chats.
 
+Please note that the bridge uses the web API, so your phone must be connected to the internet for the bridge to work. The WhatsApp app doesn't need to be running all the time, but it needs to be allowed to wake up when receiving messages (should work by default). The web API is used instead of the main client API to avoid bans (WhatsApp will ban unofficial clients).
+
 ## Logging out
 Simply run the `logout` management command.
