@@ -7,7 +7,7 @@
 The easiest way to create a virtual Android device is by downloading and installing [Android Studio](https://developer.android.com/studio/). This will give you a nice GUI to create a virtual Android device, and configure it. 
 You could also use the SDK command line tools to create a device.
 ### Configuration
-1. Select an android hardware profile that allows you to connect to the 'Play Store'. If you don't have a problem with downloading apk from apk mirrors/archives you can try a profile without this.
+1. Select an android hardware profile that allows you to connect to the 'Play Store'. If you don't have a problem with downloading from apk mirrors/archives you can try a profile without this.
 2. Set Back Camera to webcam via 'Show Advanced Settings'
 
 Launch your device
