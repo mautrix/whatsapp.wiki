@@ -4,7 +4,7 @@ For a more detailed list click the titles.
 ### [Bridge Setup](https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup)
 1. `go get maunium.net/go/mautrix-whatsapp`
 2. Copy example-config.yaml to config.yaml and update the config to your liking.
-3. `mautrix-whatsapp -g` Generates the appservice registration `-c` and `-r` flags to change the default location of the config and registration files. They default to config.yaml and registration.yaml respectively.
+3. `mautrix-whatsapp -g` Generates the appservice registration.
 4. Add the path to the registration file to your synapse `homeserver.yaml` under `app_service_config_files`.
 5. `mautrix-whatsapp`
 
