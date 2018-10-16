@@ -4,9 +4,9 @@ For a more detailed list click the titles.
 ### [Bridge Setup](https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup)
 1. `go get maunium.net/go/mautrix-whatsapp`
 2. Copy example-config.yaml to config.yaml and update the config to your liking.
-3. `mautrix-whatsapp -g` Generates the appservice registration.
+3. `mautrix-whatsapp -g` to generate the appservice registration.
 4. Add the path to the registration file to your synapse `homeserver.yaml` under `app_service_config_files`.
-5. `mautrix-whatsapp`
+5. Run `mautrix-whatsapp`
 
 ### [Authentication](https://github.com/tulir/mautrix-whatsapp/wiki/Authentication)
 1. Start a chat with the bridge bot. The bot should say "This room has been registered as your bridge management/status room."
