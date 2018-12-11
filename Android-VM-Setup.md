@@ -114,6 +114,6 @@ Either install [android-studio](https://aur.archlinux.org/packages/android-studi
 
 You might want to choose `jdk8-openjdk` as java-environment, as newer JDKs seem to have problems with the Android stuff.
 
-Note that android-studio and the other packages aren't fully compatible: the system image path will differ slightly and you'll need to fix it in the AVD `*.ini` files.
+Note that android-studio and the other packages aren't fully compatible: the system image path will differ slightly and you'll need to fix it in the AVD `config.ini` files: `image.sysdir.1` should be something like `system-images/android-15/default/x86/` for Android Studio images, and `system-images/android-15/x86/` for AUR system images. The emulator will otherwise fail printing `Cannot find AVD system path. Please define ANDROID_SDK_ROOT`.
 
 Install [v4l2loopback-dkms-git](https://aur.archlinux.org/packages/v4l2loopback-dkms-git/)<sup>AUR</sup> to use v4l2loopback.
