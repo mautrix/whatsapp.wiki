@@ -7,13 +7,7 @@ For a more detailed list click the titles.
 1. Run `go get maunium.net/go/mautrix-whatsapp` to install mautrix-whatsapp in `$GOPATH` (if unset, it defaults to `~/go`, the binary will be `$GOPATH/bin/mautrix-whatsapp`).
 2. Get the config file, [`example-config.yaml`](https://github.com/tulir/mautrix-whatsapp/blob/master/example-config.yaml), name it `config.yaml` and update it to your liking.
 3. Run `mautrix-whatsapp -g` to generate the appservice registration.
-4. Add the path to the registration file to your synapse `homeserver.yaml` under `app_service_config_files`. E.g.
-   ```yaml
-   # ...
-   app_service_config_files:
-   - "/home/USER/mautrix-whatsapp/registration.yaml"
-   # ...
-   ```
+4. Add the path to the registration file to your synapse config.
 5. Run `mautrix-whatsapp` to start this bridge
 
 ### [Authentication](https://github.com/tulir/mautrix-whatsapp/wiki/Authentication)
