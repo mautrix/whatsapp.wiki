@@ -9,7 +9,7 @@ For a more detailed list click the titles.
 2. Copy `example-config.yaml` to `config.yaml` and update it to your liking.
 3. Run `./mautrix-whatsapp -g` to generate the appservice registration.
 4. Add the path to the registration file to your synapse config.
-5. Run `./mautrix-whatsapp` to start this bridge
+5. Run `./mautrix-whatsapp` to start the bridge
 
 ### [Authentication](https://github.com/tulir/mautrix-whatsapp/wiki/Authentication)
 1. Start a chat with the bridge bot. The bot should say "This room has been registered as your bridge management/status room."
