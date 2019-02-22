@@ -17,7 +17,7 @@ For a more detailed list click the titles.
 3. Scan the QR code. Using WhatsApp - in the Chats screen > Menu > WhatsApp Web.
 4. the bot should inform you of a successful login and the bridge should start creating portal rooms.
 
-### [Usage](https://github.com/tulir/mautrix-whatsapp/wiki/Usage)
+### Usage
 All commands are interpreted by the bridge bot, type them in a people chat with the bot
 1. start with `login`: you'll get a QR code you can scan to access your Whatsapp account. (you can use `logout`, restart the bridge if you're having problems like time out and running `login` again doesn't show the QR code anymore)
 2. the bot will propose to `import contacts`. This will import each of your contacts as an individual people invite which you'll have to accept one by one...
