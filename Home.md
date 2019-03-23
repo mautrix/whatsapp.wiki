@@ -20,10 +20,9 @@ For a more detailed list click the titles.
 
 ### Usage
 All commands are interpreted by the bridge bot, type them in a people chat with the bot
-1. start with `login`: you'll get a QR code you can scan to access your Whatsapp account. (you can use `logout`, restart the bridge if you're having problems like time out and running `login` again doesn't show the QR code anymore)
-2. the bot will propose to `import contacts`. This will import each of your contacts as an individual people invite which you'll have to accept one by one...
-3. `sync` will help you sync the name of your contact with the invites you've received.
-4. then you can open chats with contacts using `pm <phone number>` and create portals for specific groups chats with `open <jid>` (get list of jids with `list`) or import all group chats with `sync --create`
+1. Start with `login`: you'll get a QR code you can scan to access your Whatsapp account. (you can use `logout`, restart the bridge if you're having problems like time out and running `login` again doesn't show the QR code anymore)
+2. The bot will propose to `sync`. This will import each of your contacts as an individual people invite which you'll have to accept one by one...
+4. Then you can open chats with contacts using `pm <phone number>` and create portals for specific groups chats with `open <jid>` (get list of jids with `list`) or import all group chats with `sync --create`
 
 ## Discussion
 Matrix room: [#whatsapp:maunium.net](https://matrix.to/#/#whatsapp:maunium.net)
