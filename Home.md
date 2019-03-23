@@ -16,6 +16,7 @@ For a more detailed list click the titles.
 2. Type `login`.
 3. Scan the QR code. Using WhatsApp - in the Chats screen > Menu > WhatsApp Web.
 4. the bot should inform you of a successful login and the bridge should start creating portal rooms.
+5. Hint: You can accept all room invites automatically in Riot from Settings > Security & Privacy > Bulk options > Accept all X invites.
 
 ### Usage
 All commands are interpreted by the bridge bot, type them in a people chat with the bot
