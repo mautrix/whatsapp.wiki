@@ -1,6 +1,6 @@
 ## Requirements
 ### Compilation
-* Go 1.11+
+* Go 1.12+
 
 ### Runtime
 * A Matrix homeserver that supports application services (e.g. [Synapse](https://github.com/matrix-org/synapse))
