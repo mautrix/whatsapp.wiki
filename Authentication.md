@@ -1,5 +1,5 @@
 ## Logging in
-0. Start a chat with the bridge bot. The bot should say _"This room has been registered as your bridge management/status room."_ if you started the chat correctly.
+0. Start a chat with the bridge bot. You can for instance create a new room and type `/invite @whatsappbot:matrix.example.com` to invite the bot (assuming you did not change the bot username in config and your Synapse server is running at `matrix.example.com`). The bot should say _"This room has been registered as your bridge management/status room."_ if you started the chat correctly.
 1. Run `login`
 2. Log in by scanning the QR code. If the code expires before you scan it, the bridge will send an error to notify you.
    1. Open WhatsApp on your phone.
