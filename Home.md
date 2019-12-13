@@ -1,5 +1,9 @@
 Welcome to the mautrix-whatsapp wiki!
 
+## How The Components Fit Together
+  ![Diagram of components: matrix, bridge, whatsapp, clients](https://gazizova.net/pub/mautrix-whatsapp.png)
+  (Image by [Азат](http://matrix.to/#/@azata:gazizova.net))
+
 ## Setup
 * [Bridge setup](https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup)
     * [Bridge setup with Docker](https://github.com/tulir/mautrix-whatsapp/wiki/Bridge-setup-with-Docker)
