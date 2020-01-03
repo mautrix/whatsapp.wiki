@@ -1,6 +1,6 @@
 ## Requirements
 ### Compilation (optional)
-* Go 1.12+ (download & installation instructions at https://golang.org/dl/)
+* Go 1.11+ (download & installation instructions at https://golang.org/dl/)
 
 ### Runtime
 * A Matrix homeserver that supports application services (e.g. [Synapse](https://github.com/matrix-org/synapse))
