@@ -14,7 +14,7 @@ Docker images are hosted on [dock.mau.dev](https://mau.dev/tulir/mautrix-whatsap
    ```
 3. Update the config to your liking. Don't forget to change the `address` and `domain` to match those of your server. Don't change the database URI if using SQLite.
 4. Generate the appservice registration by running the container again, same command as above.
-5. Add the path to the registration file to your Synapse's `homeserver.yaml` under the `app_service_config_files` section:
+5. Add the path to the registration file (`registration.yaml` by default) to your Synapse's `homeserver.yaml` under the `app_service_config_files` section:
 `app_service_config_files: ["/path/to/your/mautrix-whatsapp/registration.yaml"]`
 6. Restart Synapse to apply changes.
 7. Run the bridge:
