@@ -21,7 +21,3 @@ The following steps will get you a working bridge between a matrix room and a wh
 * * Since you have no admin rights in that matrix room you can simply use the client-server-api (https://matrix.org/docs/guides/client-server-api) with the AS-token from your bridge to invite users:
 `curl -XPOST -d '{"user_id":"@buddy:buddyserver.net"}' "https://matrix.buddyserver.net:443/_matrix/client/r0/rooms/MYROOMID:buddyserver.net/invite?access_token=XXXXXXXXXXXXXXXXXX"
 * * where @buddy:buddyserver.net is the user to be invited, matrix.buddyserver.net:443 the homeserver and port, buddyserver.net, MYROOMID the internal matrix room id, and XXXXXXXXXXXXXXX the bridge's AS token (find it in the registration file)
-
-
-
-## Logging in
