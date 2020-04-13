@@ -5,3 +5,4 @@
 
 ### Usage
 * [Authentication](https://github.com/tulir/mautrix-whatsapp/wiki/Authentication)
+* [Relaybot](https://github.com/tulir/mautrix-whatsapp/wiki/Relaybot)
