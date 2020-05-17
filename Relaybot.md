@@ -19,5 +19,5 @@ The following steps will get you a working bridge between a matrix room and a wh
 * Now if you write in the chat on the matrix side with your matrix user the bridge should already relay your messages with the prefox of your username
 * The only thing left is to invite as many matrix users in the relayed matrix room as you wish:
 * * Since you have no admin rights in that matrix room you can simply use the client-server-api (https://matrix.org/docs/guides/client-server-api) with the AS-token from your bridge to invite users:
-`curl -XPOST -d '{"user_id":"@buddy:buddyserver.net"}' "https://matrix.buddyserver.net:443/_matrix/client/r0/rooms/MYROOMID:buddyserver.net/invite?access_token=XXXXXXXXXXXXXXXXXX"`
+`curl -XPOST -d '{"user_id":"@buddy:buddyserver.net"}' 'https://matrix.buddyserver.net:443/_matrix/client/r0/rooms/!MYROOMID:buddyserver.net/invite?access_token=XXXXXXXXXXXXXXXXXX'`
 * * where `@buddy:buddyserver.net` is the user to be invited, `matrix.buddyserver.net:443` the homeserver and port, `MYROOMID:buddyserver.net` the internal matrix room id, and `XXXXXXXXXXXXXXX` the bridge's AS token (find it in the registration file)
