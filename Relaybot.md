@@ -4,6 +4,7 @@
 * * set relaybot management room: f.i. use the direct chat from your matrix admin account to the whatsapp-bridge, you can find the internal room id easily in Riot under a room's Settings/Advanced/"Internal room ID: !xxxxxxxxxx@server.com"
 * * any reply to commands starting with 'relaybot' will be sent to the management room, regardless which user sent the command
 * * permissions for a user to issue relaybot commands (f.i. "*": relaybot)
+* * if you want to be remain the bridge feature for the person doing the relaying, that matrix user MUST be in the array, e.g. `invites: ["@brideuser:example.com"]`. Do not forget the quotation marks around the user.
 
 ## Steps
 The following steps will get you a working bridge between a matrix room and a whatsapp room/group where the bridge will relay any messages from all users in either the matrix or whatsapp room to each other. In whatsapp all messages will be sent by the account who is logged in with a prefix for the source matrix user (see message_formats in the config file). On the matrix side the bridge will still create matrix users corresponding to the whatsapp users when they send a message.
