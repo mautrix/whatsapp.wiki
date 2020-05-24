@@ -21,7 +21,7 @@ You may either compile the bridge manually or download a prebuilt executable fro
 ### Downloading a prebuilt executable
 1. Go to https://mau.dev/tulir/mautrix-whatsapp/pipelines?scope=branches&page=1
 2. Find the entry for the `master` branch and click the download button on the right-hand side in the list.
-   * The normal build artifacts require musl to be installed.
+   * The normal build artifacts require musl and libolm3 to be installed.
    * The static build artifacts have no dependencies, but don't support SQLite.
 3. Extract the downloaded zip file into a new directory.
 
