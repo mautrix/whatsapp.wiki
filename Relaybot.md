@@ -1,7 +1,7 @@
 ## Prerequisites
 * config file
 * * enable relaybot
-* * set relaybot management room: f.i. use the direct chat from your matrix admin account to the whatsapp-bridge, you can find the internal room id easily in Riot under a room's Settings/Advanced/"Internal room ID: !xxxxxxxxxx@server.com"
+* * set relaybot management room: f.i. use the direct chat from your matrix admin account to the whatsapp-bridge, you can find the internal room id easily in Riot under a room's Settings/Advanced/Internal room ID: '!xxxxxxxxxx@server.com'
 * * any reply to commands starting with 'relaybot' will be sent to the management room, regardless which user sent the command
 * * permissions for a user to issue relaybot commands (f.i. "*": relaybot)
 * * if you want to be remain the bridge feature for the person doing the relaying, that matrix user MUST be in the array, e.g. `invites: ["@brideuser:example.com"]`. Do not forget the quotation marks around the user.
