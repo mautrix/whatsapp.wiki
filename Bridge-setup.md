@@ -7,6 +7,7 @@
 * A Matrix homeserver that supports application services (e.g. [Synapse](https://github.com/matrix-org/synapse))
 * A WhatsApp client running on a phone or in an emulated Android VM.
 * libolm3 (if you want end-to-bridge encryption)
+* ffmpeg (if you want to send gifs from Matrix)
 
 ## Installation
 You may either compile the bridge manually or download a prebuilt executable from the mau.dev CI.
