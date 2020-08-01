@@ -16,7 +16,7 @@ You may either compile the bridge manually or download a prebuilt executable fro
 1. Clone the repo with `git clone https://github.com/tulir/mautrix-whatsapp.git`
 2. Enter the directory (`cd mautrix-whatsapp`)
 3. Run `./build.sh` to fetch Go dependencies and compile ([`build.sh`](https://github.com/tulir/mautrix-whatsapp/blob/master/build.sh) will simply call `go build` with some additional flags).
-   * If you want end-to-bridge encryption, make sure you have a C/C++ compiler and the Olm dev headers (`libolm-dev` on debian-based distros) installed.
+   * If you want end-to-bridge encryption, make sure you have a C/C++ compiler and the Olm dev headers (`libolm-dev` on debian-based distros, you will currently need to use backports on debian to get version 3) installed.
    * If not, use `export CGO_ENABLED=0` to disable encryption. Note that SQLite is currently not supported in this mode.
 
 ### Downloading a prebuilt executable
