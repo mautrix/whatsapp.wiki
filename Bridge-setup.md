@@ -1,6 +1,6 @@
 ## Requirements
 ### Compilation (optional)
-* Go 1.11+ (download & installation instructions at https://golang.org/dl/)
+* Go 1.14+ (download & installation instructions at https://golang.org/dl/)
 * Olm dev headers and a C/C++ compiler (if you want end-to-bridge encryption)
 
 ### Runtime
