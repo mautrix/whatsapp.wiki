@@ -1,25 +1,31 @@
-## Prerequisites
-* config file
-* * enable relaybot
-* * set relaybot management room: f.i. use the direct chat from your matrix admin account to the whatsapp-bridge, you can find the internal room id easily in Riot under a room's Settings/Advanced/Internal room ID: '!xxxxxxxxxx@server.com'
-* * any reply to commands starting with 'relaybot' will be sent to the management room, regardless which user sent the command
-* * permissions for a user to issue relaybot commands (f.i. "*": relaybot)
-* * if you want to be remain the bridge feature for the person doing the relaying, that matrix user MUST be in the array, e.g. `invites: ["@brideuser:example.com"]`. Do not forget the quotation marks around the user.
+## Configuration
+1. Enable the relaybot and set the management room ID in [the relaybot config](https://github.com/tulir/mautrix-whatsapp/blob/v0.1.4/example-config.yaml#L221-L227). You should create a new room for relaybot management beforehand.
+2. Optionally, add yourself to the [`invites` list in the config](https://github.com/tulir/mautrix-whatsapp/blob/v0.1.4/example-config.yaml#L228-L229) to get invited to the automatically created portal rooms for the relaybot.
+3. Make sure the users you want to let into rooms have at least the `relaybot` permission in [the permissions section](https://github.com/tulir/mautrix-whatsapp/blob/v0.1.4/example-config.yaml#L207-L219).
+4. You may also want to set [`allow_user_invite`](https://github.com/tulir/mautrix-whatsapp/blob/v0.1.4/example-config.yaml#L175-L177) to `true` so that you can invite more users to portals created by the bridge. Alternatively, bridge admins can use `!wa set-pl` to gain admin privileges in bridge-owned rooms.
+5. Restart the bridge and invite the bridge bot to the relaybot management room.
 
-## Steps
-The following steps will get you a working bridge between a matrix room and a whatsapp room/group where the bridge will relay any messages from all users in either the matrix or whatsapp room to each other. In whatsapp all messages will be sent by the account who is logged in with a prefix for the source matrix user (see message_formats in the config file). On the matrix side the bridge will still create matrix users corresponding to the whatsapp users when they send a message.
-* invite the whatsapp bridge to a direct message in matrix and do a normal `login`
-* you can also use this room as management room in the config file, remember to restart the bridge if you change the config file
-* check that you are logged in correctly by sending a `ping`, you should get a reply that your connected OK
-* create a group in whatsapp (or have yourself invited to one) which you want to have relayed
-* if you are logged in correctly, the bridge should now invite you to that room on the matrix side
-* send a `relaybot help` either in the direct chat to the whatsapp bridge, or via `!wa relaybot help` in any room where the bridge is inside
-* you should get a usual looking list of the bridge's commands sent in the management room
-* enable relaybot mode by `!wa relaybot login` and scan the QR code as usual with the same phone, you will get some warning that the other session has logged out, that's fine
-* now the bridge should have switched to relaybot mode instead of bridge mode. You can confirm this by `!wa ping` where you should get "You're not logged into WhatsApp". And `!wa relaybot ping` where you should get "Connection to WhatsApp OK"
-* Now if you write in the chat on the matrix side with your matrix user the bridge should already relay your messages with your username as prefix
-* The only thing left is to invite as many matrix users in the relayed matrix room as you wish:
-* * Since you have no admin rights in that matrix room you can simply use the client-server-api (https://matrix.org/docs/guides/client-server-api) with the AS-token from your bridge to invite users:
-`curl -XPOST -d '{"user_id":"@buddy:buddyserver.net"}' 'https://matrix.buddyserver.net:443/_matrix/client/r0/rooms/!MYROOMID:buddyserver.net/invite?access_token=XXXXXXXXXXXXXXXXXX' -w "\nHTTP status code: %{http_code}\n"`
-* * where `@buddy:buddyserver.net` is the user to be invited, `matrix.buddyserver.net:443` the homeserver and port, `MYROOMID:buddyserver.net` the internal matrix room id, and `XXXXXXXXXXXXXXX` the bridge's AS token (find it in the registration file)
-* * if HTTP status code is equal to `200` the request was successful
+## Logging in
+1. Commands in the relaybot management room will always affect the relaybot instead of your own account, so simply use the normal `login` command to make the relaybot log into WhatsApp.
+2. Like with normal logins, the relaybot will sync chats. For newly created portals, everyone in the `invites` list (mentioned earlier) will be invited.
+
+## Creating new WhatsApp groups
+There are currently a few bugs that affect this:
+* You can only invite the bridge bot to an empty room ([#208](https://github.com/tulir/mautrix-whatsapp/issues/208))
+* You can only create groups in encrypted rooms due to a bug in the bridge ([#209](https://github.com/tulir/mautrix-whatsapp/issues/209)).
+
+1. Invite the bridge bot to the Matrix room.
+2. Invite the ghosts of any WhatsApp users you want in the group right away.
+3. Make sure the room has a name.
+4. Run `!wa create` (or `!wa relaybot create` to create it through the relaybot)
+
+## Bridging existing rooms
+Bridging existing rooms is not currently supported. However, you can fairly easily modify the database to point the bridge at a different room.
+
+TODO: the bridge bot probably needs inviting at some point
+
+1. Find the JID of the chat you want to bridge using `!wa relaybot list groups` (or just `list groups` in the relaybot management room).
+2. Find the internal ID of the target room (Room settings → Advanced → Internal room ID in Element Web).
+3. Stop the bridge.
+4. Run `UPDATE portal SET mxid='<target room id>' WHERE jid='groupid@g.us';` in the database.
+5. Start the bridge. The bridge should automatically sync the group members from WhatsApp and messages should be bridged in both directions.
