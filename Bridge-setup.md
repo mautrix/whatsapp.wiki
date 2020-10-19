@@ -6,7 +6,7 @@
 ### Runtime
 * A Matrix homeserver that supports application services (e.g. [Synapse](https://github.com/matrix-org/synapse))
 * A WhatsApp client running on a phone or in an emulated Android VM.
-* libolm3 (if you want end-to-bridge encryption)
+* libolm3 (if you compiled manually and want end-to-bridge encryption)
 * ffmpeg (if you want to send gifs from Matrix)
 
 ## Installation
@@ -23,8 +23,7 @@ You may either compile the bridge manually or download a prebuilt executable fro
 ### Downloading a prebuilt executable
 1. Go to https://mau.dev/tulir/mautrix-whatsapp/pipelines?scope=branches&page=1
 2. Find the entry for the `master` branch and click the download button on the right-hand side in the list.
-   * The normal build artifacts require musl and libolm3 to be installed.
-   * The static build artifacts have no dependencies, but don't support SQLite.
+   * The builds are all static with olm included, but SQLite may not work. Postgres is recommended anyway.
 3. Extract the downloaded zip file into a new directory.
 
 ## Configuring and running
