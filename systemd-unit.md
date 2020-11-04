@@ -41,7 +41,7 @@ SystemCallFilter=@system-service
 WantedBy=multi-user.target
 ```
 
-You may need to adjust the `User` the bridge is running as, the `WorkingDirectory` to the folder containing `config.yaml` and `ExecStart` to the path where the binary is located.
+You may need to adjust the `User` the bridge is running as, the `WorkingDirectory`/`ReadWritePaths` to the folder containing `config.yaml` and `ExecStart` to the path where the binary is located.
 
 After creating or modifying the unit you need to run `systemctl daemon-reload`.
 
