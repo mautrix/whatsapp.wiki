@@ -7,10 +7,35 @@ Description=mautrix-whatsapp bridge
 After=network.target
 
 [Service]
+Type=exec
 User=mautrix-whatsapp
-WorkingDirectory=/home/mautrix-whatsapp/
-ExecStart=/home/mautrix-whatsapp/mautrix-whatsapp/mautrix-whatsapp
-Restart=always
+WorkingDirectory=/opt/mautrix-whatsapp
+ExecStart=/opt/mautrix-whatsapp/mautrix-whatsapp
+Restart=on-failure
+RestartSec=30s
+
+# Optional hardening to improve security
+ReadWritePaths=/opt/mautrix-whatsapp
+NoNewPrivileges=yes
+MemoryDenyWriteExecute=true
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectKernelTunables=true
+ProtectHostname=true
+ProtectKernelModules=true
+PrivateUsers=true
+ProtectClock=true
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
 
 [Install]
 WantedBy=multi-user.target
