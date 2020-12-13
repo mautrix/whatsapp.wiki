@@ -29,8 +29,8 @@ Bridging to existing groups is not currently implemented. However, you can fairl
 
 TODO: the bridge bot probably needs inviting at some point
 
-1. Find the JID of the WhatsApp group you want to bridge using `!wa relaybot list groups` (or just `!wa list groups` in the relaybot management room).
-2. Find the internal ID of the target matrix room (Room settings → Advanced → Internal room ID in Element Web).
-3. Stop the bridge.
-4. Run `UPDATE portal SET mxid='<target room id>' WHERE jid='groupid@g.us';` in the database.
-5. Start the bridge. The bridge should automatically sync the group members from WhatsApp and messages should be bridged in both directions.
+1. Find the JID of the WhatsApp group you want to bridge using `!wa relaybot list groups` (or just `!wa list groups` in the relaybot management room). If you can not find it just search for it in the database (e.g. `sqlite3 /matrix/mautrix-whatsapp/data/mautrix-whatsapp.db` then ` SELECT * FROM portal WHERE name='WhatsApp_Group_Name';` the first column is the jid).
+2. Find the internal ID of the target matrix room (Room settings → Advanced → Internal room ID in Element Web) for example `!bJUfgWQZfgLWtXQqHzZxp:example.com`
+3. Stop the bridge. (make sure it is actually stopped, possible commands for this using Docker or Ansible:(`docker ps -a` or with `systemctl status matrix-mautrix-whatsapp.service`), possible commands to stop `docker stop containerID`, `systemctl stop matrix-mautrix-whatsapp.service`)
+4. Run `UPDATE portal SET mxid='<target room id>' WHERE jid='groupid@g.us';` in the database. (Possible command to enter the db `sqlite3 /matrix/mautrix-whatsapp/data/mautrix-whatsapp.db`)
+5. Start the bridge. The bridge should automatically sync the group members from WhatsApp and messages should be bridged in both directions. If not add the WhatsApp bridge bot to the room. (@whatsappbot:example.com)
