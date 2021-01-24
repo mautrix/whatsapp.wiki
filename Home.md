@@ -1,7 +1,7 @@
 Welcome to the mautrix-whatsapp wiki!
 
 ## How The Components Fit Together
-![Diagram of components: matrix, bridge, whatsapp, clients](https://gazizova.net/pub/mautrix-whatsapp.png)
+![Diagram of components: matrix, bridge, whatsapp, clients](https://dl.mau.fi/mautrix-whatsapp.png)
 (Image by [Азат](http://matrix.to/#/@azata:gazizova.net))
 
 This bridge is the component labeled "mautrix-whatsapp bot".
