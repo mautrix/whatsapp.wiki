@@ -7,3 +7,4 @@
 ### Usage
 * [Authentication](https://github.com/tulir/mautrix-whatsapp/wiki/Authentication)
 * [Relaybot](https://github.com/tulir/mautrix-whatsapp/wiki/Relaybot)
+* [Chat Creation](https://github.com/tulir/mautrix-whatsapp/wiki/Chat-Creation-(Groups,-PM's))
