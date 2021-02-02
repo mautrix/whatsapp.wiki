@@ -21,6 +21,7 @@ Docker images are hosted on [dock.mau.dev](https://mau.dev/tulir/mautrix-whatsap
    ```
    docker run --restart unless-stopped -p 29318:29318 -v `pwd`:/data:z dock.mau.dev/tulir/mautrix-whatsapp:latest
    ```
+   **N.B.** If using postgres database hosted at localhost/127.0.0.1 (outside the container), then use `--network=host` to avoid errors like `dial tcp 127.0.0.1:5432: connect: connection refused`
 
 ## Upgrading
 1. Pull the new version (setup step 1)
