@@ -28,7 +28,14 @@ Docker images are hosted on [dock.mau.dev](https://mau.dev/tulir/mautrix-whatsap
 2. Start the new version (setup step 7)
 
 ## Docker compose
-Create a directory as in step #0 and create `docker-compose.yml` that contains something like this:
+
+If you already run synapse using docker-compose:
+
+0. Edit the `docker-compose.yml` and add the `mautrix-whatsapp` section as stated below.
+
+If not, consider doing it. It can simplify things a lot. Otherwise:
+
+0. create a directory as in step #0 and create `docker-compose.yml` that contains something like this:
 ```yaml
 version: "3.7"
 
@@ -37,8 +44,37 @@ services:
     container_name: mautrix-whatsapp
     image: dock.mau.dev/tulir/mautrix-whatsapp:latest
     restart: unless-stopped
+    environment: 
+      - UID=XXXX  # (optional) User id of your docker user. Make sure to use the same one for your server (synapse). 
+      - GID=XXXX  # (optional) Group id of your docker user.
     volumes:
-    - .:/data
+    - ./mautrix-whatsapp/:/data  # Use a sub directory if you plan to run another bridge. 
 ```
 
-Use `docker-compose up -d` to start, `docker-compose stop` to stop and `docker-compose pull` to update.
+1. Start the bridge once with `docker-compose up mautrix-whatsapp` to generate the config file.
+2. Edit the `config.yaml` with the correct `address` and `domain`. Proposed changes:
+```yaml
+homeserver:
+   address: https://<your server domain>
+   domain: <your server domain>
+appservice:
+   address: http://mautrix-whatsapp:29318 # depends on the name you chose in the `docker-compose.yml`. Only works if synapse is defined in the same docker-compose.yml.
+   hostname: mautrix-whatsapp
+```
+3. Run `docker-compose up -d mautrix-whatsapp` to start the bridge and to generate the `registration.yaml`.
+4. (Optional) If you didn't use the user and group id environment variables, fix ownership of `registration.yaml`. If synapse is running as root, ignore this step.
+5. If the mautrix-whatsapp volume is not reachable by synapse, copy `registration.yaml` somewhere into the synapse volume path.
+6. Edit `homeserver.yaml` and add the path to the `registration.yaml` to `app_service_config_files`:
+```yaml
+app_service_config_files: 
+   - "/path/to/your/mautrix-whatsapp/registration.yaml"
+```
+7. Restart synapse `docker-compose restart synapse`
+
+Use `docker-compose up -d` to start, `docker-compose stop` to stop.
+To update, run `docker-compose pull` to download the new images and `docker-compose up -d` to recreate running containers with the updated ones.
+
+Adding `UID` and `GID` is optional, but encouraged. Otherwise the `registration.yaml` might not be readable by synapse.
+
+## Note
+If you have connection problems and changed something in your `config.yaml`, delete `registration.yaml` and `mautrix-whatsapp.db`, then restart the bridge. Those files are not recreated automatically and need to be regenerated after making changes in the config.
